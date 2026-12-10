@@ -1,0 +1,284 @@
+/* Scrollbar */
+::-webkit-scrollbar {
+width: 10px;
+height: 10px;
+}
+::-webkit-scrollbar-track {
+background: #0a0610;
+}
+::-webkit-scrollbar-thumb {
+background: rgba(255, 255, 255, 0.11);
+border-radius: 999px;
+border: 3px solid #0a0610;
+}
+::-webkit-scrollbar-thumb:hover {
+background: rgba(239, 59, 92, 0.55);
+}
+
+::selection {
+background: rgba(239, 59, 92, 0.35);
+color: #ffffff;
+}
+
+/* Credit line — bottom-right */
+.design-ui-credit {
+position: fixed;
+bottom: 12px;
+right: 12px;
+font: 11px/1 system-ui, sans-serif;
+color: rgba(255, 255, 255, 0.4);
+pointer-events: none;
+z-index: 2147483647;
+transition: opacity 0.4s ease;
+user-select: none;
+letter-spacing: 0.02em;
+}
+@media (hover: none) {
+.design-ui-credit { display: none; }
+}
+@media print {
+* {
+transition: none !important;
+animation: none !important;
+box-shadow: none !important;
+}
+body {
+print-color-adjust: exact;
+-webkit-print-color-adjust: exact;
+}
+.design-ui-credit { display: none !important; }
+}
+
+:root {
+color-scheme: dark;
+
+/* Surfaces — cool aubergine/plum blacks pulled from the logo's dark field,
+with a faint violet cast so the crimson accent reads as a cool glow. */
+--bg-base: #0a0610;
+--bg-surface: #110b18;
+--bg-surface-elevated: #1a1224;
+--bg-card: rgba(26, 18, 34, 0.62);
+--bg-card-hover: rgba(40, 29, 52, 0.82);
+
+/* Text scale */
+--text-primary: #f3eef7;
+--text-secondary: #b5a9c2;
+--text-muted: #7f748f;
+
+/* Hairlines */
+--metal-border: rgba(255, 255, 255, 0.08);
+--metal-border-hover: rgba(255, 255, 255, 0.22);
+
+/* Primary accent — the logo's crimson, cooled toward rose-magenta so it
+reads electric against the plum background. RGB channels exposed so every
+rgba() tint stays in sync with the base hue. */
+--accent: #ef3b5c;
+--accent-rgb: 239, 59, 92;
+--accent-bright: #ff7d99;
+--accent-deep: #a81f43;
+
+/* Reserved for semantics only: status (emerald) and key rarity tiers. */
+--accent-emerald: #34d399;
+--accent-purple: #b78bfa;
+--accent-gold: #fcd34d;
+
+/* Layered, physically-plausible elevation */
+--sh-1: 0 1px 2px rgba(0,0,0,0.4), 0 2px 8px -2px rgba(0,0,0,0.5);
+--sh-2: 0 2px 4px rgba(0,0,0,0.35), 0 8px 20px -6px rgba(0,0,0,0.55);
+--sh-3: 0 4px 8px rgba(0,0,0,0.3), 0 18px 40px -12px rgba(0,0,0,0.65);
+--sh-4: 0 8px 16px rgba(0,0,0,0.28), 0 32px 64px -20px rgba(0,0,0,0.7);
+--inset-top: inset 0 1px 0 rgba(255,255,255,0.07);
+--accent-ring: 0 0 0 3px rgba(var(--accent-rgb), 0.14);
+
+--r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 22px;
+
+--font-heading: "Sora", "Inter", -apple-system, system-ui, sans-serif;
+--font-text: "Inter", -apple-system, system-ui, sans-serif;
+--font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+--out: cubic-bezier(0.16, 1, 0.3, 1);
+
+--s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px;
+--s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px; --s-10:144px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+-webkit-text-size-adjust: 100%;
+background-color: var(--bg-base);
+scroll-behavior: smooth;
+}
+
+body {
+margin: 0;
+background-color: var(--bg-base);
+color: var(--text-primary);
+font-family: var(--font-text);
+font-size: 1rem;
+line-height: 1.65;
+font-feature-settings: "cv11" 1, "ss01" 1;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+text-rendering: optimizeLegibility;
+overflow-x: hidden;
+position: relative;
+min-height: 100vh;
+}
+
+/* Film grain overlay — the single most effective fix for gradient banding
+that reads as "pixelated" on 8-bit displays. */
+body::after {
+content: "";
+position: fixed;
+inset: 0;
+z-index: 9998;
+pointer-events: none;
+opacity: 0.035;
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Ambient light field.
+NOTE: no `filter: blur()` here on purpose — browsers rasterize large blurred
+layers at reduced resolution, which is exactly what looked pixelated.
+Multi-stop radial gradients give the same softness at full resolution. */
+.ambient-glows {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: -1;
+overflow: hidden;
+}
+
+.ambient-glow-1 {
+position: absolute;
+top: -30vh;
+left: 50%;
+transform: translateX(-50%);
+width: 140vw;
+height: 95vh;
+background:
+radial-gradient(50% 50% at 40% 36%, rgba(239, 59, 92, 0.14) 0%, rgba(239, 59, 92, 0.06) 34%, rgba(239, 59, 92, 0.02) 60%, transparent 78%),
+radial-gradient(46% 46% at 68% 30%, rgba(183, 139, 250, 0.13) 0%, rgba(183, 139, 250, 0.055) 38%, rgba(183, 139, 250, 0.015) 64%, transparent 82%),
+radial-gradient(45% 45% at 54% 44%, rgba(168, 31, 67, 0.12) 0%, rgba(168, 31, 67, 0.05) 36%, rgba(168, 31, 67, 0.012) 62%, transparent 80%);
+}
+
+.ambient-glow-2 {
+position: absolute;
+bottom: -35vh;
+right: -20vw;
+width: 95vw;
+height: 95vh;
+background:
+radial-gradient(50% 50% at 50% 50%, rgba(168, 31, 67, 0.1) 0%, rgba(168, 31, 67, 0.045) 35%, rgba(168, 31, 67, 0.01) 62%, transparent 80%),
+radial-gradient(44% 44% at 22% 66%, rgba(139, 92, 246, 0.08) 0%, rgba(139, 92, 246, 0.03) 45%, transparent 78%),
+radial-gradient(40% 40% at 72% 38%, rgba(255, 125, 153, 0.05) 0%, rgba(255, 125, 153, 0.02) 45%, transparent 75%);
+}
+
+/* Typography & Headings */
+h1, h2, h3, h4 {
+font-family: var(--font-heading);
+font-weight: 700;
+letter-spacing: -0.025em;
+line-height: 1.08;
+margin: 0;
+color: #ffffff;
+text-wrap: balance;
+}
+
+.text-gradient {
+background: linear-gradient(168deg, #ffffff 0%, #ece4f0 45%, #b0a0bf 100%);
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+color: transparent;
+}
+
+.text-gradient-accent {
+background: linear-gradient(160deg, #ffffff 0%, var(--accent-bright) 48%, var(--accent) 100%);
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+color: transparent;
+}
+
+/* Rank names, brand wordmark and credit name all clip a gradient to text. */
+.tier-name, .brand b, .credits-who strong { -webkit-text-fill-color: transparent; }
+
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+:focus-visible {
+outline: 2px solid var(--accent);
+outline-offset: 3px;
+border-radius: 6px;
+}
+
+.wrap {
+width: min(1180px, 100%);
+margin-inline: auto;
+padding-inline: clamp(20px, 5vw, 48px);
+position: relative;
+z-index: 2;
+}
+
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.eyebrow {
+font-family: var(--font-mono);
+font-size: 0.6875rem;
+text-transform: uppercase;
+letter-spacing: 0.16em;
+color: var(--accent);
+margin-bottom: var(--s-4);
+display: inline-flex;
+align-items: center;
+gap: 9px;
+font-weight: 500;
+}
+
+.eyebrow::before {
+content: "";
+display: inline-block;
+width: 5px;
+height: 5px;
+border-radius: 50%;
+background: currentColor;
+box-shadow: var(--accent-ring);
+}
+
+.lede {
+font-size: 1.0625rem;
+line-height: 1.7;
+color: var(--text-secondary);
+max-width: 62ch;
+}
+
+/* ---------- Scroll Reveal ---------- */
+.reveal {
+opacity: 0;
+transform: translateY(22px);
+transition: opacity 0.7s var(--out), transform 0.7s var(--out);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Hero Entrance ---------- */
+@keyframes riseIn {
+from { opacity: 0; transform: translateY(26px); }
+to { opacity: 1; transform: none; }
+}
+
+.hero .hero-badge-pill,
+.hero .hero-title,
+.hero .hero-sub,
+.hero .hero-cta,
+.hero .hero-card-col,
+.hero .hero-features-grid {
+animation: riseIn 0.85s var(--out) both;
+}
+.hero .hero-title { animation-delay: 0.08s; }
+.hero .hero-sub { animation-delay: 0.16s; }
+.hero .hero-cta { animation-delay: 0.24s; }
+.hero .hero-card-col { animation-delay: 0.20s; }
+.hero .hero-features-grid { animation-delay: 0.32s; }
+

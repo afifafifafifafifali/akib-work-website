@@ -1,0 +1,64 @@
+/* ---------- Mobile Tabbar ---------- */
+.tabbar { display: none; }
+
+@media (max-width: 900px) {
+/* Art pairs with the rank name on one row, the rest stacks underneath, so the
+square artwork never blows up to full card width. */
+.tier { grid-template-columns: 96px 1fr; gap: var(--s-4) var(--s-5); align-items: center; }
+.tier-art { width: 96px; }
+.tier > *:nth-child(2) { align-self: center; }
+.tier > *:nth-child(3), .tier > *:nth-child(4) { grid-column: 1 / -1; }
+.rules { columns: 1; }
+.pay-note { margin-left: 0; width: 100%; }
+}
+
+@media (max-width: 760px) {
+.nav { display: none; }
+.masthead-in { height: 64px; gap: var(--s-3); }
+.ip-chip { margin-left: auto; }
+.ip-chip .txt { display: none; }
+body { padding-bottom: 76px; }
+.tabbar {
+display: flex;
+position: fixed;
+bottom: 0; left: 0; right: 0;
+z-index: 100;
+background: rgba(10, 6, 16, 0.92);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border-top: 1px solid rgba(var(--accent-rgb), 0.16);
+overflow-x: auto;
+scrollbar-width: none;
+padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+gap: 3px;
+}
+.tabbar::-webkit-scrollbar { display: none; }
+
+.tabbar a {
+flex: 1 0 auto;
+text-align: center;
+text-decoration: none;
+color: var(--text-secondary);
+font-size: 0.625rem;
+font-family: var(--font-mono);
+text-transform: uppercase;
+letter-spacing: 0.08em;
+padding: 9px 12px;
+border-radius: 999px;
+min-width: 64px;
+transition: color 0.2s ease, background 0.2s ease;
+}
+
+.tabbar a[aria-current="page"] {
+color: #ffffff;
+background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+font-weight: 600;
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+* { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+.reveal { opacity: 1 !important; transform: none !important; }
+}
+

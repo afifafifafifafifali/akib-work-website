@@ -1,0 +1,457 @@
+/* ---------- Masthead Header ---------- */
+.masthead {
+position: sticky;
+top: 0;
+z-index: 100;
+background: rgba(10, 6, 16, 0.72);
+backdrop-filter: blur(20px) saturate(150%);
+-webkit-backdrop-filter: blur(20px) saturate(150%);
+border-bottom: 1px solid transparent;
+transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.masthead.scrolled {
+background: rgba(10, 6, 16, 0.92);
+border-bottom-color: rgba(var(--accent-rgb), 0.18);
+}
+
+.masthead-in {
+display: flex;
+align-items: center;
+gap: var(--s-5);
+height: 68px;
+}
+
+.brand {
+position: relative;
+display: flex;
+align-items: center;
+gap: 10px;
+text-decoration: none;
+padding: 5px 12px 5px 5px;
+margin-left: -5px;
+border-radius: 999px;
+border: 1px solid transparent;
+transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--out);
+}
+
+/* Halo that makes the logo read as the brightest thing in the bar */
+.brand::before {
+content: "";
+position: absolute;
+inset: -14px -18px;
+border-radius: inherit;
+background: radial-gradient(60% 120% at 22% 50%,
+rgba(var(--accent-rgb), 0.20) 0%,
+rgba(var(--accent-rgb), 0.10) 38%,
+rgba(var(--accent-rgb), 0.03) 62%,
+rgba(var(--accent-rgb), 0) 100%);
+pointer-events: none;
+z-index: -1;
+}
+
+.brand:hover {
+background: rgba(var(--accent-rgb), 0.07);
+border-color: rgba(var(--accent-rgb), 0.24);
+}
+
+.brand:active { transform: scale(0.98); }
+
+.brand-mark {
+position: relative;
+overflow: hidden;
+width: 34px;
+height: 34px;
+flex: none;
+display: block;
+border-radius: 11px;
+background: var(--bg-surface-elevated);
+border: 1px solid rgba(var(--accent-rgb), 0.4);
+box-shadow:
+inset 0 1px 0 rgba(255, 255, 255, 0.22),
+0 3px 12px rgba(var(--accent-rgb), 0.4);
+transition: box-shadow 0.3s ease, transform 0.35s var(--out), border-color 0.3s ease;
+}
+
+/* The logo art is a full-bleed square, so it fills the tile rather than sitting
+inside it as a glyph. */
+.brand-mark img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+transition: transform 0.4s var(--out);
+}
+
+/* Diagonal sheen, parked off-tile until hover */
+.brand-mark::after {
+content: "";
+position: absolute;
+z-index: 1;
+top: -60%;
+left: -120%;
+width: 60%;
+height: 220%;
+background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+transform: rotate(18deg);
+transition: left 0.55s var(--out);
+}
+
+.brand:hover .brand-mark {
+transform: rotate(-4deg) scale(1.04);
+border-color: rgba(var(--accent-rgb), 0.7);
+box-shadow:
+inset 0 1px 0 rgba(255, 255, 255, 0.28),
+0 5px 20px rgba(var(--accent-rgb), 0.6);
+}
+
+.brand:hover .brand-mark img { transform: scale(1.08); }
+
+.brand:hover .brand-mark::after { left: 140%; }
+
+.brand-word { display: flex; align-items: center; gap: 8px; }
+
+.brand b {
+font-family: var(--font-heading);
+font-weight: 800;
+font-size: 1.4375rem;
+letter-spacing: -0.035em;
+line-height: 1;
+background: linear-gradient(180deg, #ffffff 0%, #ffe2ec 52%, var(--accent-bright) 100%);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+/* Glow sits on a pseudo-layer because text-shadow is clipped by background-clip */
+position: relative;
+}
+
+.brand b::after {
+content: attr(data-text);
+position: absolute;
+inset: 0;
+color: var(--accent);
+/* -webkit-text-fill-color inherits, so the transparent fill on .brand b would
+otherwise erase this glow layer too. */
+-webkit-text-fill-color: var(--accent);
+filter: blur(11px);
+opacity: 0.55;
+z-index: -1;
+transition: opacity 0.3s ease;
+}
+
+.brand:hover b::after { opacity: 0.9; }
+
+.brand-tag {
+font-family: var(--font-mono);
+font-size: 0.625rem;
+font-weight: 600;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(--accent-bright);
+background: rgba(var(--accent-rgb), 0.14);
+border: 1px solid rgba(var(--accent-rgb), 0.32);
+padding: 3px 8px;
+border-radius: 999px;
+line-height: 1.4;
+transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.brand:hover .brand-tag {
+color: #ffffff;
+background: rgba(var(--accent-rgb), 0.26);
+border-color: rgba(var(--accent-rgb), 0.5);
+}
+
+@media (max-width: 420px) {
+.brand { gap: 8px; padding-right: 8px; }
+.brand b { font-size: 1.25rem; }
+.brand-tag { display: none; }
+}
+
+.nav {
+position: relative;
+display: flex;
+gap: 2px;
+margin-left: auto;
+padding: 4px;
+border-radius: 999px;
+background: rgba(255, 255, 255, 0.035);
+border: 1px solid var(--metal-border);
+}
+
+/* Single shared pill that physically slides between links, rather than each
+link toggling its own background (which can't animate between elements). */
+.nav-pill {
+position: absolute;
+top: 4px;
+bottom: 4px;
+left: 0;
+width: 0;
+border-radius: 999px;
+background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+box-shadow: var(--sh-1), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+transition: transform 0.45s var(--out), width 0.45s var(--out);
+pointer-events: none;
+opacity: 0;
+}
+
+.nav-pill.ready { opacity: 1; }
+
+.nav a {
+position: relative;
+z-index: 1;
+font-size: 0.8125rem;
+font-weight: 500;
+color: var(--text-secondary);
+padding: 7px 15px;
+border-radius: 999px;
+transition: color 0.3s ease, background-color 0.2s ease;
+white-space: nowrap;
+}
+
+.nav a:hover { color: #ffffff; }
+.nav a:not([aria-current="page"]):hover { background: rgba(255, 255, 255, 0.06); }
+
+.nav a[aria-current="page"] {
+color: #ffffff;
+font-weight: 600;
+}
+
+.ip-chip {
+display: inline-flex;
+align-items: center;
+gap: 9px;
+border: 1px solid var(--metal-border);
+background: rgba(255, 255, 255, 0.04);
+border-radius: 999px;
+padding: 8px 15px;
+font-family: var(--font-mono);
+font-size: 0.8125rem;
+font-weight: 500;
+color: var(--text-primary);
+transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.ip-chip:hover {
+border-color: rgba(var(--accent-rgb), 0.45);
+background: rgba(var(--accent-rgb), 0.1);
+color: #ffffff;
+}
+
+.ip-chip.copied {
+border-color: rgba(52, 211, 153, 0.5);
+color: var(--accent-emerald);
+background: rgba(52, 211, 153, 0.1);
+}
+
+.ip-chip i { width: 15px; height: 15px; opacity: 0.75; }
+
+/* ---------- Page Transitions ----------
+Uses animations rather than transitions: a transition never fires when an
+element goes from `display:none` to `display:block` in the same frame, which
+is why the old fade-in never played. */
+.page { display: none; }
+
+.page.active {
+display: block;
+animation: pageIn 0.42s var(--out) both;
+}
+
+.page.leaving {
+display: block;
+animation: pageOut 0.18s ease-in both;
+}
+
+@keyframes pageIn {
+from { opacity: 0; transform: translateY(12px); }
+to { opacity: 1; transform: none; }
+}
+
+@keyframes pageOut {
+from { opacity: 1; transform: none; }
+to { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ---------- Toast Notifications ---------- */
+.toasts {
+position: fixed;
+top: 84px;
+right: 22px;
+z-index: 9999;
+display: grid;
+gap: 10px;
+width: min(340px, calc(100vw - 44px));
+pointer-events: none;
+}
+
+.toast {
+position: relative;
+overflow: hidden;
+display: grid;
+grid-template-columns: 34px 1fr;
+gap: 12px;
+align-items: center;
+padding: 13px 16px;
+border-radius: var(--r-md);
+background: rgba(26, 20, 34, 0.92);
+backdrop-filter: blur(20px) saturate(150%);
+-webkit-backdrop-filter: blur(20px) saturate(150%);
+border: 1px solid rgba(var(--accent-rgb), 0.28);
+box-shadow: var(--sh-3), var(--inset-top);
+transform: translateX(calc(100% + 30px));
+opacity: 0;
+transition: transform 0.45s var(--out), opacity 0.3s ease;
+pointer-events: auto;
+}
+
+.toast.in { transform: none; opacity: 1; }
+.toast.out { transform: translateX(calc(100% + 30px)); opacity: 0; }
+
+.toast-icon {
+width: 34px;
+height: 34px;
+border-radius: 9px;
+display: grid;
+place-items: center;
+background: rgba(var(--accent-rgb), 0.14);
+border: 1px solid rgba(var(--accent-rgb), 0.26);
+color: var(--accent-bright);
+}
+
+.toast-icon i, .toast-icon svg { width: 17px; height: 17px; }
+
+.toast-title {
+display: block;
+font-size: 0.8125rem;
+font-weight: 600;
+color: #ffffff;
+line-height: 1.35;
+}
+
+.toast-body {
+display: block;
+font-family: var(--font-mono);
+font-size: 0.75rem;
+color: var(--text-secondary);
+margin-top: 2px;
+word-break: break-all;
+line-height: 1.45;
+}
+
+/* Countdown bar doubles as a visual timer for the auto-dismiss */
+.toast-bar {
+position: absolute;
+bottom: 0;
+left: 0;
+height: 2px;
+width: 100%;
+transform-origin: left;
+background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+animation: toastBar 2.6s linear forwards;
+}
+
+@keyframes toastBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+.toast.ok { border-color: rgba(52, 211, 153, 0.3); }
+.toast.ok .toast-icon { background: rgba(52, 211, 153, 0.13); border-color: rgba(52, 211, 153, 0.28); color: var(--accent-emerald); }
+.toast.ok .toast-bar { background: linear-gradient(90deg, #10b981, var(--accent-emerald)); }
+
+.toast.warn { border-color: rgba(251, 191, 36, 0.3); }
+.toast.warn .toast-icon { background: rgba(251, 191, 36, 0.13); border-color: rgba(251, 191, 36, 0.28); color: #fbbf24; }
+.toast.warn .toast-bar { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+
+@media (max-width: 760px) {
+.toasts {
+top: auto;
+bottom: 140px;
+left: 12px;
+right: 12px;
+width: auto;
+justify-items: stretch;
+}
+.toast { transform: translateY(24px); }
+.toast.out { transform: translateY(24px); }
+}
+
+/* ---------- Persistent Floating Live Counter Popup ---------- */
+.live-counter-widget {
+position: fixed;
+bottom: 22px;
+left: 22px;
+z-index: 999;
+display: flex;
+align-items: center;
+gap: 14px;
+padding: 9px 16px;
+background: rgba(20, 14, 27, 0.85);
+backdrop-filter: blur(20px) saturate(150%);
+-webkit-backdrop-filter: blur(20px) saturate(150%);
+border: 1px solid var(--metal-border);
+border-radius: 999px;
+box-shadow: var(--sh-3), var(--inset-top);
+transition: transform 0.3s var(--out), border-color 0.25s ease;
+user-select: none;
+}
+
+.live-counter-widget:hover {
+transform: translateY(-2px);
+border-color: rgba(var(--accent-rgb), 0.35);
+}
+
+.counter-item {
+display: flex;
+align-items: center;
+gap: 7px;
+font-family: var(--font-mono);
+font-size: 0.75rem;
+font-weight: 500;
+color: var(--text-primary);
+}
+
+.counter-item strong { font-weight: 700; }
+.counter-item i { width: 14px; height: 14px; opacity: 0.55; }
+
+.status-dot-green,
+.status-dot-accent {
+width: 7px;
+height: 7px;
+border-radius: 50%;
+flex: none;
+}
+
+/* Kept green: "online" is a status signal, not branding. */
+.status-dot-green {
+background: var(--accent-emerald);
+box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+animation: dotPulse 2.4s infinite ease-in-out;
+}
+
+.status-dot-accent {
+background: var(--accent);
+box-shadow: var(--accent-ring);
+animation: dotPulse 2.4s infinite ease-in-out 0.6s;
+}
+
+.counter-divider {
+width: 1px;
+height: 16px;
+background: var(--metal-border);
+}
+
+@keyframes dotPulse {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.35; }
+}
+
+@media (max-width: 760px) {
+.live-counter-widget {
+bottom: 74px;
+left: 50%;
+transform: translateX(-50%);
+padding: 8px 14px;
+gap: 11px;
+}
+.live-counter-widget:hover {
+transform: translateX(-50%);
+}
+}
