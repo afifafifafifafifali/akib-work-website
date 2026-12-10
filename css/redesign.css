@@ -603,10 +603,10 @@ background: linear-gradient(160deg, rgba(var(--tier-rgb), 0.24), rgba(0, 0, 0, 0
 }
 
 .tier-name {
-font-family: var(--font-serif);
-font-style: italic;
-font-weight: 400;
-letter-spacing: -0.01em;
+font-family: var(--font-heading);
+font-style: normal;
+font-weight: 900;
+letter-spacing: -0.045em;
 background: linear-gradient(175deg, #ffffff 12%, var(--tier) 112%);
 -webkit-background-clip: text;
 background-clip: text;

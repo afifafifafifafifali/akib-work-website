@@ -503,7 +503,7 @@ document.body.removeChild(ta);
 
 /* ---------- region pricing ---------- */
 var REGIONS = {
-BD: {cur:'৳', ranks:{dead:'99', blaze:'189', light:'259', amethyst:'359', legend:'449'}, bonus:'30 days validity',
+BD: {cur:'৳', ranks:{dead:'250', blaze:'200', light:'160', amethyst:'80', legend:'50'}, bonus:'30 days validity',
 bundles:null, note:'bKash · Nagad · Rocket'}
 };
 
