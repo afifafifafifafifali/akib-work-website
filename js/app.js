@@ -312,7 +312,7 @@ requestAnimationFrame(render);
 })();
 
 /* ---------- scroll reveal ---------- */
-var REVEAL_SEL = '.section-head, .connect, .pitch li, table.data, .tiers .tier, .regionbar, .table-scroll, .two > *, .rules, .steps, .callout';
+var REVEAL_SEL = '.section-head, .connect, .pitch li, table.data, .tiers .tier, .ranks .rank-card, .regionbar, .table-scroll, .two > *, .rules, .steps, .callout';
 var io = null;
 if ('IntersectionObserver' in window) {
 io = new IntersectionObserver(function(entries){
